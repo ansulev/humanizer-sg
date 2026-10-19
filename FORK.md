@@ -39,7 +39,7 @@ instead of ~30 KB, and stops them drifting from upstream on every release.
    spaces, bidi and tag characters belong to the sibling `clean-text` skill, so the method
    never reimplements that pass. Upstream has no equivalent split.
 
-   `clean-text` is **not** part of this fork. Its SoT is `~/Projects/unmark-sg`, a separate
+   `clean-text` is **not** part of this fork. Its SoT is `~/Projects/tools/unmark-sg`, a separate
    project, and its upstream is `guillaumemeyer/watermarks-remover` — mirrored read-only at
    `~/Projects/_forks/watermarks-remover` and tracked by `unmark-sg/scripts/check-upstream.sh`.
    (`blader/watermarks-remover` does not exist; an earlier revision of this file named it.)
