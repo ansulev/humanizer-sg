@@ -153,6 +153,6 @@ strings are left untouched** — upstream owns that number.
 
 ## Not upstreamed, on purpose
 
-The language layers are ANSULEV-specific (Catalan copywriting, SEONOVE marketing) and depend
+The language layers are Ansulev Lab-specific (Catalan copywriting, SEONOVE marketing) and depend
 on the sibling-skill layout. Copy mode contradicts upstream's §4 by design. None of it belongs
 in a PR to blader/humanizer unless they ask for it.
