@@ -133,7 +133,7 @@ Si el text és copy, digues-ho al resum: "mode copy — persuasió conservada, f
 
 ## Falsos positius
 
-Valen els mateixos avisos que `humanizer` § "Check for false positives". A més:
+Valen els mateixos avisos que `humanizer` § "When not to act". A més:
 - Un gerundi correcte i sol no és cap tell; el problema és la cadena de tres o més.
 - *Vostè* no és to d'IA: és registre. No el treguis.
 - El valencià o el balear no són errors a "corregir" cap al central.

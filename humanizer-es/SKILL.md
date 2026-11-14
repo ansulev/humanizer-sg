@@ -99,7 +99,7 @@ Si el texto es copy, dilo en el resumen: "modo copy — persuasión conservada, 
 
 ## Falsos positivos
 
-Valen los mismos avisos que en `humanizer` § "Check for false positives". Además:
+Valen los mismos avisos que en `humanizer` § "When not to act". Además:
 - Una tilde diacrítica correcta (*sí*, *tú*, *él*, *más*) no es un tell: consérvala.
 - El *usted* no es tono IA: es registro. No lo quites.
 - Un gerundio suelto y correcto no es un tell; el problema es la cadena de tres o más.
