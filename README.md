@@ -19,7 +19,7 @@ Humanizer edits for human readers. It does not try to get past AI detectors, and
 
 ## The five strongest tells
 
-These are the most common signs of AI writing, and Humanizer rewrites any of them on sight:
+These are high-priority patterns to inspect in context. Humanizer changes them when they weaken the writing, while preserving deliberate uses and meaning:
 
 1. **Not X but Y:** "It's not just a feature, it's a shift."
 2. **One-line closers:** "Let that sink in."
@@ -90,7 +90,7 @@ To rewrite a file, give Humanizer its path:
 Humanize the prose in docs/launch-post.md
 ```
 
-Humanizer reads the current file in full before editing, including files it wrote earlier in the session. Its summary states how many sections it reviewed and identifies any it could not cover.
+Humanizer reads the current file before editing, including files it wrote earlier in the session. Its summary states how many sections it reviewed and identifies any it could not cover. A path alone is not permission to write: an audit or review returns findings and proposed edits; a rewrite request authorizes the requested prose changes.
 
 ### Match your voice
 
@@ -115,13 +115,13 @@ A language model writes whatever is most likely to come next, so by default it m
 > "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 > Wikipedia, ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
 
-Humanizer marks every tell it finds, strongest first. It drafts a rewrite and may merge, split, or reorder sentences and paragraphs, then checks the draft against the patterns and the original claims and writes the final version. Where the text is generic, it adds a specific detail it knows to be true, and it keeps every claim the original made.
+Humanizer identifies patterns in context, strongest first. In edit mode it drafts a rewrite and may merge, split, or reorder sentences and paragraphs, then checks the draft against the original meaning. It preserves claims, attribution, quantities, ranges, qualifications, and uncertainty. It does not add facts or personal reactions from memory; missing specifics are flagged or requested.
 
-When you paste text, Humanizer shows its work: the first rewrite, a short critique of anything that still sounds artificial, and the final version. Point it at a file and it changes only the prose, leaving code, data, frontmatter, and link targets alone. Personal writing keeps the writer's opinions and quirks. Technical and reference prose stays neutral and plain.
+When you paste text for rewriting, Humanizer shows its work: the first rewrite, a short critique of anything that still sounds artificial, and the final version. An explicit final-only request changes that presentation. An audit returns findings without applying edits. In authorized file edits, code, data, frontmatter, link targets, quotations, and exact values remain protected. Personal writing keeps the writer's opinions and quirks. Technical and reference prose stays neutral and plain. Spanish and Catalan use the base skill plus the applicable locale layer in one edit cycle, preserving the source variety and language of each passage.
 
 ## The 26 patterns
 
-Humanizer numbers the patterns from strongest and most common to weakest. It edits any of the first five the first time it sees one, and acts on a pattern marked *weak alone* only when several tells share a passage, because a careful writer may use any one of them on purpose.
+Humanizer numbers the patterns by review priority. The first five merit inspection on one occurrence; they do not require an edit. A pattern marked *weak alone* needs contextual support, because a careful writer may use any one of them on purpose. These are editing heuristics, not an authorship test or a ban on a word or construction.
 
 ### A. Staging instead of stating
 
@@ -139,7 +139,7 @@ Humanizer numbers the patterns from strongest and most common to weakest. It edi
 |---|---------|--------|-------|
 | 6 | **Forced triads** | "innovation, inspiration, and insights"; three examples plus a lesson | Use the number of items the meaning needs |
 | 7 | **Repeated sentence openings** | "She noted... She noted... She filed..." | Merge the sentences or change the subject |
-| 8 | **Dashes as the universal connector** (*weak alone*) | "institutions—not the people—yet this continues—" | Use periods, commas, colons, or parentheses; match a sample that uses dashes |
+| 8 | **Dashes as the universal connector** (*weak alone*) | "institutions—not the people—yet this continues—" | Vary connectors when helpful; preserve ranges, protected spans, and deliberate voice |
 | 9 | **Stacked qualifiers** (*weak alone*) | "could potentially possibly be argued" | Keep only qualifiers the source supports |
 | 10 | **Hyphenated pairs everywhere** (*weak alone*) | "the report is high-quality" | Keep the hyphen before the noun or where the dictionary has one |
 | 11 | **Passive voice and missing subjects** (*weak alone*) | "No configuration file needed" | Name the actor when that helps |
@@ -148,13 +148,13 @@ Humanizer numbers the patterns from strongest and most common to weakest. It edi
 
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
-| 12 | **Overused AI words** | "delve... testament... landscape... showcasing" | Use plain words |
+| 12 | **Overused AI words** | "delve... testament... landscape... showcasing" | Use precise words; retain technical terms and intentional usage |
 | 13 | **Inflated significance** | "marking a pivotal moment", "Despite challenges... continues to thrive", "The future looks bright" | Keep the fact and drop the significance; end on the last concrete fact |
 | 14 | **Vague connection or association** | "associated with the leadership of", "in connection with" | Name the relationship if you know it |
 | 15 | **Shallow -ing phrases** | "symbolizing... reflecting... showcasing..." | Keep only what the source supports |
 | 16 | **Sales language** | "nestled within the breathtaking region" | State what the thing is |
-| 17 | **Borrowed authority** | "Experts believe...", "cited in NYT, BBC, FT, and The Hindu" | Name a real source and what it said, or remove the claim or list |
-| 18 | **Avoiding is, are, and has** | "serves as... features... boasts" | "is... has" |
+| 17 | **Borrowed authority** | "Experts believe...", "cited in NYT, BBC, FT, and The Hindu" | Preserve attribution and counts; flag missing evidence rather than inventing or dropping it |
+| 18 | **Avoiding is, are, and has** | "serves as... features... boasts" | Use "is... has" only when the meaning is equivalent |
 
 ### D. Formatting by rule
 

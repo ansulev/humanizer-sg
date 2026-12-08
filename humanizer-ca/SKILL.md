@@ -16,8 +16,8 @@ No canviïs què diu ni t'inventis dades. Torna el text en català correcte: ap�
 punt volat (l·l), accents oberts i tancats, i pronoms febles al seu lloc.
 
 Aquest skill és una **capa catalana** sobre `humanizer` (SoT del mètode i de les regles
-estructurals). No dupliquis aquí els 35 patrons: aplica els estructurals de `humanizer`
-tal com són i afegeix el que és propi del català.
+estructurals). Carrega la base una sola vegada i afegeix aquesta capa a un únic cicle de revisió,
+edició autoritzada i comprovació. No reiniciïs el mètode ni tradueixis el text.
 
 ## Com invocar-lo
 
@@ -33,8 +33,7 @@ Si et donen una ruta de fitxer, treballa en mode fitxer (a sota).
 
 ## Què fer
 
-1. **Aplica el mètode de `humanizer`.** Els patrons estructurals són iguals en qualsevol
-   llengua: guions llargs (—/–), cometes tipogràfiques, excés de negreta, emojis, llistes
+1. **Aplica el mètode de `humanizer` segons el context i el gènere:** guions llargs (—/–), cometes tipogràfiques, excés de negreta, emojis, llistes
    amb mini-títols en negreta, grups forçats de tres, rangs falsos "de X a Y", restes de
    xatbot, disculpes de límit de coneixement, farciment i excés de matisos.
 2. **Conserva cada afirmació.** Pots escurçar el que és avorrit, ampliar el que és útil i
@@ -43,9 +42,14 @@ Si et donen una ruta de fitxer, treballa en mode fitxer (a sota).
 3. **Mantén la varietat i el registre.** No passis de central a valencià ni al revés, ni de
    *tu* a *vostè*. Si l'original escriu *hui*, *aquest*, *seua* o *amb*, respecta-ho.
 4. **Veu.** Personalitat només si el text i qui escriu ho demanen (blog, opinió, personal).
-   Text tècnic, legal o de referència: neutre i pla.
+   Conserva'n les opinions i reaccions; no te n'inventis. Text tècnic, legal o de referència: neutre i pla.
 
 Si l'usuari dona una mostra de la seva escriptura, imita-la i prioritza els seus hàbits.
+Si no hi ha una varietat explícita, segueix l'original sense imposar el central. En documents mixtos,
+aplica la capa per segment. Les llistes són comprovacions en context, no substitucions automàtiques.
+Protegeix cites, rangs, codi, dades i obligacions en tots els modes. Les correccions normatives
+discutides queden `[SIN VERIFICAR]` fins a consultar l'autoritat pertinent per a la varietat; conserva
+l'original i assenyala el dubte si és material.
 
 ## Paraules i frases d'IA en català
 
@@ -74,7 +78,7 @@ actual → ara; té la capacitat de → pot; a dia d'avui → avui.
 ## Específic del català (el valor real d'aquest skill)
 
 ### Castellanismes i calcs
-El tell més fort: els models s'entrenen sobretot en castellà i calquen. Revisa'ls sempre.
+Revisa possibles calcs segons el context, el registre i la varietat; no n'infereixis l'origen del text.
 
 | Calc | Correcte |
 |---|---|
@@ -94,8 +98,8 @@ El tell més fort: els models s'entrenen sobretot en castellà i calquen. Revisa
 | bueno, vale, pues (en text escrit) | treu-ho o reescriu |
 
 ### Pronoms febles
-La IA els deixa caure i el text sona traduït. Reposa'ls: *n'hi ha*, *hi anem*, *en parlem*,
-*se'n va*, *dona-l'hi*. La seva absència és un dels senyals més clars de text no català.
+Comprova els pronoms que demanen el sentit, el règim verbal i la varietat: *n'hi ha*, *hi anem*,
+*en parlem*, *se'n va*. No afegeixis un pronom només perquè figura a la llista.
 
 ### Punt volat (l·l)
 `col·legi`, `intel·ligent`, `paral·lel`, `excel·lent`, `instal·lació`. La IA sovint escriu
@@ -107,9 +111,8 @@ apòstrof: un editor en anglès o castellà els trenca.
 
 ### Accents oberts i tancats
 `è`/`é` i `ò`/`ó` no són intercanviables: *cafè*, *què*, *això*, *òbviament*, *només*.
-Recorda la reforma de 2016: molts diacrítics van desaparèixer i només en queden uns quants
-(*sóc/soc* no, però sí *mà*, *més*, *sí*, *són* segons la norma vigent). En cas de dubte,
-deixa la forma de l'original: no "corregeixis" el que ja és correcte.
+No converteixis formes com *sóc/soc* amb una regla mecànica: verifica la norma aplicable a la varietat
+si cal corregir-les. En cas de dubte, conserva l'original i indica la comprovació pendent.
 
 ### Majúscules en títols (§20)
 El català no posa majúscula inicial a cada paraula: "Estratègies de negociació", no
@@ -144,13 +147,15 @@ Valen els mateixos avisos que `humanizer` § "When not to act". A més:
 
 Igual que `humanizer`:
 - **Text enganxat (per defecte):** esborrany, llista breu de tells que queden, i versió final.
-- **Mode fitxer:** amb una ruta, reescriu només la prosa; deixa codi, YAML, dades i enllaços
+- **Auditoria:** torna ubicacions, evidència i propostes; una ruta no autoritza a escriure.
+- **Mode fitxer amb edició autoritzada:** reescriu només la prosa; deixa codi, YAML, dades i enllaços
   intactes; després fes un resum curt.
 - **Mode integrat (PR, commit, doc):** torna només el text final.
 
 ## Procés
 
-1. Marca cada tell (estructural de `humanizer` + lèxic català de dalt).
+Aquest és el mateix cicle de la base, amb les comprovacions catalanes; no una segona passada.
+1. Marca cada tell en context (estructural de `humanizer` + lèxic català de dalt).
 2. Escriu un esborrany. Llegeix-lo en veu alta: ritme, verbs simples (*és*/*té*), registre.
 3. Pregunta't: què segueix sonant a IA? He afegit o tret cap dada, nom, xifra o cita?
    Qualsevol dada afegida o perduda és un error.

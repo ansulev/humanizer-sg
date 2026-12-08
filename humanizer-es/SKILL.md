@@ -16,8 +16,8 @@ chatbot. No cambies lo que dice ni inventes datos. Devuelve el texto en español
 tildes, ñ y signos de apertura `¿` `¡` correctos.
 
 Este skill es una **capa en español** sobre `humanizer` (SoT del método y de las reglas
-estructurales). No dupliques aquí los 35 patrones: aplica los estructurales de `humanizer`
-tal cual y añade lo específico del español de abajo.
+estructurales). Carga la base una sola vez y añade esta capa a un único ciclo de revisión,
+edición autorizada y comprobación. No reinicies el método ni traduzcas el texto.
 
 ## Cómo invocarlo
 
@@ -33,8 +33,7 @@ Si te dan una ruta de fichero, trabaja en modo fichero (más abajo).
 
 ## Qué hacer
 
-1. **Aplica el método de `humanizer`.** Los patrones estructurales son iguales en cualquier
-   idioma: rayas (—/–), comillas tipográficas (`"` `"` → `"`), negrita de más, emojis,
+1. **Aplica el método de `humanizer` según el contexto y el género:** rayas (—/–), comillas, negrita de más, emojis,
    listas con mini-títulos en negrita, grupos forzados de tres, rangos falsos "de X a Y",
    restos de chatbot, disculpas de límite de conocimiento, relleno y exceso de matices.
 2. **Conserva cada afirmación.** Puedes acortar lo aburrido, ampliar lo útil y unir o partir
@@ -43,9 +42,13 @@ Si te dan una ruta de fichero, trabaja en modo fichero (más abajo).
 3. **Mantén el registro.** No cambies *tú* por *usted* ni al revés. Conserva el español del
    autor (peninsular, latino, etc.); no lo "neutralices" salvo que se pida.
 4. **Voz.** Añade personalidad solo si el texto y el autor lo piden (blog, opinión, personal).
-   Texto técnico, legal o de referencia: neutro y llano.
+   Conserva sus opiniones y reacciones; no inventes ninguna. Texto técnico, legal o de referencia: neutro y llano.
 
 Si el usuario da una muestra de su escritura, imítala y prioriza sus hábitos sobre estas reglas.
+Si falta una variedad explícita, sigue el original sin imponer español peninsular o «neutral».
+En documentos mixtos, aplica la capa por segmento. Las listas siguientes son comprobaciones en
+contexto, no sustituciones automáticas; ante una corrección dudosa, conserva la forma y señala la
+duda si afecta al encargo. Protege citas, rangos, código, datos y obligaciones en todos los modos.
 
 ## Palabras y frases de IA en español
 
@@ -108,23 +111,19 @@ Valen los mismos avisos que en `humanizer` § "When not to act". Además:
 
 Igual que `humanizer`:
 - **Texto pegado (por defecto):** borrador, lista breve de tells que quedan, y versión final.
-- **Modo archivo:** al dar una ruta, reescribe solo la prosa; deja código, YAML, datos y
+- **Auditoría:** devuelve ubicaciones, evidencia y propuestas; una ruta no autoriza a escribir.
+- **Modo archivo con edición autorizada:** reescribe solo la prosa; deja código, YAML, datos y
   enlaces intactos; añade un resumen corto.
 - **Modo integrado (PR, commit, doc):** devuelve solo el texto final.
 
 ## Proceso
 
-1. Marca cada tell (estructural de `humanizer` + léxico español de arriba).
+Este es el mismo ciclo de la base, con las comprobaciones españolas; no una segunda pasada.
+1. Marca cada tell en contexto (estructural de `humanizer` + léxico español de arriba).
 2. Escribe un borrador. Léelo en voz alta: ritmo, verbos simples (*es*/*tiene*), registro.
 3. Pregúntate: ¿qué sigue sonando a IA? ¿añadí o quité algún dato, nombre, cifra o cita?
    Cualquier dato añadido o perdido es un error.
 4. Escribe la versión final. Repón `¿` `¡`, tildes y ñ. Aplica la regla de rayas (§8).
-
-## Catalán (futuro)
-
-Cuando toque, se añade un `humanizer-ca` con la misma estructura: método de `humanizer` +
-léxico de IA en catalán (p. ej. "cal destacar", "sens dubte", "hui en dia", "juga un paper
-clau", "un seguit de"). No está hecho todavía.
 
 ## Fuente
 

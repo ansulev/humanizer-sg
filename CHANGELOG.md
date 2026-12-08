@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Preserve supplied meaning and protected spans across the base, Spanish, and Catalan skills; correct examples that added or changed facts. Flag missing specifics instead of supplying facts or reactions from memory.
+- Treat patterns as contextual editing heuristics, distinguish audit requests from authorized edits, and compose the base and locale layer in one cycle while preserving the source variety. Keep the pasted-text comparison default and report actual review coverage.
+
 ## 4.0.0
 
 - The skill no longer forbids adding facts. Where the text is generic, it now adds a specific detail it knows to be true. It still keeps every claim the original made and treats a lost or changed claim as an error. This reverses the no-invention rule from 2.9.0. Patterns 14 and 17 follow the same change.
