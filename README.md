@@ -1,9 +1,8 @@
-# Humanizer 
+# Humanizer
 
-sponsored by [cfo.ai](https://cfo.ai)
+sponsored by [cfo.ai](https://cfo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=humanizer)
 
-[![GitHub stars](https://img.shields.io/github/stars/blader/humanizer?style=flat)](https://github.com/blader/humanizer/stargazers) [![skills.sh installs](https://skills.sh/b/blader/humanizer)](https://skills.sh/blader/humanizer) 
-
+[![GitHub stars](https://img.shields.io/github/stars/blader/humanizer?style=flat)](https://github.com/blader/humanizer/stargazers) [![skills.sh installs](https://skills.sh/b/blader/humanizer)](https://skills.sh/blader/humanizer)
 
 Humanizer makes AI-written text sound like a person wrote it, without changing what it says. It is built on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), the guide Wikipedia editors use to catch AI-generated text, and it works in Claude Code, Codex, and any other agent that supports skills.
 
@@ -24,7 +23,7 @@ These are high-priority patterns to inspect in context. Humanizer changes them w
 1. **Not X but Y:** "It's not just a feature, it's a shift."
 2. **One-line closers:** "Let that sink in."
 3. **Sayings that sound deep:** "At its core, what really matters is..."
-4. **A staged run-up:** "Here's the thing." "Honestly?"
+4. **A staged run-up:** "Here's the thing." "Honestly?" "The hard part is..."
 5. **Arguing with no one:** "I'm not saying X, but..."
 
 Humanizer checks for [26 patterns](#the-26-patterns) in all.
@@ -40,7 +39,7 @@ Once installed, run it with `/humanizer`.
 /plugin install humanizer@humanizer
 ```
 
-The plugin needs Claude Code 2.1.142 or newer; on older versions, use `npx skills add blader/humanizer --global --agent claude-code`.
+The plugin requires Claude Code 2.1.142 or newer; on older versions, run `npx skills add blader/humanizer --global --agent claude-code`.
 
 ### Codex
 
@@ -66,7 +65,7 @@ Download this repository as a ZIP (**Code → Download ZIP**) and upload it as a
 npx skills add blader/humanizer --global --agent '*'
 ```
 
-This installs Humanizer for every agent the Skills CLI supports, including Gemini CLI, GitHub Copilot, and Windsurf. Leave off `--global` in any command above to install it only in the current project. For an agent the Skills CLI does not know, copy `SKILL.md` into its skill folder.
+This installs Humanizer for every agent the Skills CLI supports, including Gemini CLI, GitHub Copilot, and Windsurf. Omit `--global` in any command above to install it only in the current project. For an agent the Skills CLI does not cover, copy `SKILL.md` into its skill folder.
 
 ## Usage
 
@@ -84,17 +83,17 @@ Or ask in plain language:
 Please humanize this text: [your text]
 ```
 
-To rewrite a file, give Humanizer its path:
+To rewrite a file, pass its path:
 
 ```
 Humanize the prose in docs/launch-post.md
 ```
 
-Humanizer reads the current file before editing, including files it wrote earlier in the session. Its summary states how many sections it reviewed and identifies any it could not cover. A path alone is not permission to write: an audit or review returns findings and proposed edits; a rewrite request authorizes the requested prose changes.
+Humanizer reads the current file in full before editing, including files it wrote earlier in the session. Its summary states how many sections it reviewed and names any it could not cover. A path alone is not permission to write: an audit or review returns findings and proposed edits; a rewrite request authorizes the requested prose changes.
 
 ### Match your voice
 
-If you want the rewrite to sound more like you, include a sample:
+To make the rewrite sound like you, include a writing sample:
 
 ```
 /humanizer
@@ -117,7 +116,7 @@ A language model writes whatever is most likely to come next, so by default it m
 
 Humanizer identifies patterns in context, strongest first. In edit mode it drafts a rewrite and may merge, split, or reorder sentences and paragraphs, then checks the draft against the original meaning. It preserves claims, attribution, quantities, ranges, qualifications, and uncertainty. It does not add facts or personal reactions from memory; missing specifics are flagged or requested.
 
-When you paste text for rewriting, Humanizer shows its work: the first rewrite, a short critique of anything that still sounds artificial, and the final version. An explicit final-only request changes that presentation. An audit returns findings without applying edits. In authorized file edits, code, data, frontmatter, link targets, quotations, and exact values remain protected. Personal writing keeps the writer's opinions and quirks. Technical and reference prose stays neutral and plain. Spanish and Catalan use the base skill plus the applicable locale layer in one edit cycle, preserving the source variety and language of each passage.
+When you paste text for rewriting, Humanizer shows its work: the first rewrite, a short critique of anything that still sounds artificial, and the final version. An explicit final-only request changes that presentation. An audit returns findings without applying edits. In authorized file edits, code, data, frontmatter, link targets, quotations, and exact values remain protected. Personal writing keeps the writer's opinions and quirks. Technical and reference prose stays neutral and plain. Informal human text, such as chat messages, rants, and angry reviews, keeps its register unless two unrelated tells appear together, and Humanizer keeps the writer's anger at full strength. Spanish and Catalan use the base skill plus the applicable locale layer in one edit cycle, preserving the source variety and language of each passage.
 
 ## The 26 patterns
 
@@ -130,7 +129,7 @@ Humanizer numbers the patterns by review priority. The first five merit inspecti
 | 1 | **Not X but Y** | "It's not just X, it's Y", "This doesn't mean X. It means Y." | State the point directly |
 | 2 | **One-line closers and dramatic fragments** | "That is the real win." after every section; "This shows the importance of..." after an example; "No prior. No nostalgia." | Cut the closer that repeats or explains the example; merge fragments into a specific claim |
 | 3 | **Sayings that sound deep** | "At its core, what matters is...", "Symmetry is the language of trust" | Replace the saying with the specific claim |
-| 4 | **Staged run-up before the point** | "Let's dive in", "Honestly? It depends..." | Remove the run-up and state the point |
+| 4 | **Staged run-up before the point** | "Let's dive in", "Honestly? It depends...", "The hard part is...", "the part that doesn't" | Remove the run-up and state the point; name what "the part" stands for |
 | 5 | **Arguing with no one** | "This isn't mainly about...", "A tempting approach would be..." | Remove the unraised objection or fake option; keep any real claim |
 
 ### B. Rhythm by rule
@@ -141,8 +140,8 @@ Humanizer numbers the patterns by review priority. The first five merit inspecti
 | 7 | **Repeated sentence openings** | "She noted... She noted... She filed..." | Merge the sentences or change the subject |
 | 8 | **Dashes as the universal connector** (*weak alone*) | "institutions—not the people—yet this continues—" | Vary connectors when helpful; preserve ranges, protected spans, and deliberate voice |
 | 9 | **Stacked qualifiers** (*weak alone*) | "could potentially possibly be argued" | Keep only qualifiers the source supports |
-| 10 | **Hyphenated pairs everywhere** (*weak alone*) | "the report is high-quality" | Keep the hyphen before the noun or where the dictionary has one |
-| 11 | **Passive voice and missing subjects** (*weak alone*) | "No configuration file needed" | Name the actor when that helps |
+| 10 | **Hyphenated pairs everywhere** (*weak alone*) | "the report is high-quality" | Keep the hyphen before the noun or where the dictionary always uses one |
+| 11 | **Passive voice and missing subjects** (*weak alone*) | "No configuration file needed" | Name the actor when that makes the action clearer |
 
 ### C. Inflation and borrowed authority
 
@@ -169,9 +168,9 @@ Humanizer numbers the patterns by review priority. The first five merit inspecti
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
 | 22 | **Chatbot residue** | "Great question! ... I hope this helps!" | Remove the wrapper and keep the content |
-| 23 | **Knowledge-limit disclaimers and guesses** | "While details are limited in available sources, it appears..." | State what the source shows, or remove the sentence |
+| 23 | **Knowledge-limit disclaimers and guesses** | "While details are limited in available sources, it appears..." | State what the source does not show, or cut the sentence |
 | 24 | **A heading repeated in the first sentence** | "## Performance" + "Speed matters." | Let the heading do the work |
-| 25 | **Writing about the document instead of its subject** | "This function was added to replace...", "compiled from...", "The table below compares..." | Describe the subject; state a convention only when the reader cannot see it |
+| 25 | **Writing about the document instead of its subject** | "This function was added to replace...", "compiled from...", "The table below compares..." | Describe the subject; state a convention only when the reader cannot infer it |
 
 ### F. Writing for the wrong reader
 
@@ -209,6 +208,7 @@ Humanizer numbers the patterns by review priority. The first five merit inspecti
 
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) is the source for the pattern list.
 - [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) maintains the page.
+- El Attar, Dönmez, Maurer, and Falenska, ["A Systematic Analysis of Linguistic Features in AI-Generated English Text Detection Across Domains and Models"](https://arxiv.org/abs/2606.04177) (2026) is the source for the caution that most signals change with the model and the text type.
 
 ## Version history
 
