@@ -118,7 +118,7 @@ humanizer-es/SKILL.md 134 lines            <- upstream has no such file
 ```
 
 **2026-12-12 merge (upstream `a91adfa`):** conflicts now also hit `README.md` and `CHANGELOG.md`
-(fork rules on facts, authorship and word lists; see CHANGELOG "Unreleased").
+(fork rules on facts, authorship and word lists; see CHANGELOG 1.0.0).
 `scripts/validate-package.py` allows the es/ca layers' `SKILL.md` (upstream wants exactly one).
 `SKILL.md` sits at the validator's 5,500-word cap — the next merge must trim to fit.
 
@@ -157,8 +157,14 @@ not have to happen.
 
 Upstream `AGENTS.md` requires `SKILL.md`/`README.md` sync and matching version strings across
 `metadata.version`, the README entry and `plugin.json`. That rule governs PRs back to upstream.
-We are not upstreaming the language layers, so it does not bind this fork, and **version
-strings are left untouched** — upstream owns that number.
+We are not upstreaming the language layers, so it does not bind this fork.
+
+**Versioning [2026-12-12]** — the fork has its own version line, independent of upstream's, so a
+fork release is never confused with an upstream one. `VERSION`, `metadata.version` in `SKILL.md`
+and both `plugin.json` files carry it, released as signed tags `vX.Y.Z`. 1.0.0 = upstream 4.0.0 +
+`a91adfa` plus the fork layers. On merge, keep **our** version strings and record upstream's
+release under our next CHANGELOG entry. `scripts/validate-package.py` checks `SKILL.md` against
+both `plugin.json` files; it does not read `VERSION`, so keep that one in step by hand.
 
 ## Not upstreamed, on purpose
 
