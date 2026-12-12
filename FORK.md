@@ -117,6 +117,11 @@ humanizer-es/SKILL.md 134 lines            <- upstream has no such file
 335 insertions, 0 deletions
 ```
 
+**2026-12-12 merge (upstream `a91adfa`):** conflicts now also hit `README.md` and `CHANGELOG.md`
+(fork rules on facts, authorship and word lists; see CHANGELOG "Unreleased").
+`scripts/validate-package.py` allows the es/ca layers' `SKILL.md` (upstream wants exactly one).
+`SKILL.md` sits at the validator's 5,500-word cap — the next merge must trim to fit.
+
 Re-measure with `git diff --numstat upstream/main -- SKILL.md humanizer-es/SKILL.md
 humanizer-ca/SKILL.md`. The two hunks sit at `SKILL.md:40` (how to find the text, invisible
 characters, language routing — now a `###` under *How to work*) and `SKILL.md:382` (copy mode,

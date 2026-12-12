@@ -79,7 +79,9 @@ if len(package_versions) != 1:
     )
 
 skill_files = {path.relative_to(ROOT) for path in ROOT.rglob("SKILL.md")}
-if SKILL_PATH.is_symlink() or skill_files != {Path("SKILL.md")}:
+# humanizer-sg: the es/ca locale layers ship their own SKILL.md (FORK.md, Divergence).
+FORK_LAYERS = {Path("humanizer-es/SKILL.md"), Path("humanizer-ca/SKILL.md")}
+if SKILL_PATH.is_symlink() or skill_files != {Path("SKILL.md")} | FORK_LAYERS:
     raise SystemExit("Keep one regular SKILL.md at the repo root")
 if PLUGIN.get("skills") != ["./"]:
     raise SystemExit("Point the Claude plugin skill loader at the repo root")
