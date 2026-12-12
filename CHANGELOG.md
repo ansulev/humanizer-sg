@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
+
+humanizer-sg's own version line starts here (2026-12-12). Upstream base: blader/humanizer 4.0.0 +
+`a91adfa`. Headings below this release are upstream's versions, kept for history.
+
 
 - Preserve supplied meaning and protected spans across the base, Spanish, and Catalan skills; correct examples that added or changed facts. Flag missing specifics instead of supplying facts or reactions from memory.
 - Treat patterns as contextual editing heuristics, distinguish audit requests from authorized edits, and compose the base and locale layer in one cycle while preserving the source variety. Keep the pasted-text comparison default and report actual review coverage.
