@@ -10,6 +10,10 @@ suffix, as in `trawl-sg`, `prospector-sg`, `unmark-sg`). The three **skill surfa
 named `clean-text`. The package name is ours to choose; a surface name is how every harness
 invokes the skill, so renaming it breaks callers for no gain.
 
+**Moved 2026-12-12** — `~/Projects/_forks/humanizer-sg` → `~/Projects/tools/humanizer-sg`, NAS
+`tools/humanizer-sg.git` (remote `nas`). Owned `-sg` packages live in `tools/`; `_forks/` keeps
+pure upstream mirrors. Upstream drift: `FORKS_DIR=$HOME/Projects/tools check-forks.sh humanizer-sg`.
+
 ## What this fork adds
 
 | Path | What |
@@ -84,7 +88,7 @@ this repo and gets overwritten on the next `--apply`.
 ## Updating from upstream
 
 ```bash
-cd ~/Projects/_forks/humanizer-sg         # = /mnt/data/10_PROJECTS/_forks/humanizer-sg
+cd ~/Projects/tools/humanizer-sg         # = /mnt/data/10_PROJECTS/tools/humanizer-sg
 git fetch upstream                        # nothing local changes yet
 git log --oneline HEAD..upstream/main     # what's new
 git merge upstream/main                   # replay their work under ours
